@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-display: "Anton", "Bebas Neue", "Impact", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -57,6 +59,15 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-ember: var(--ember);
+  --color-ember-foreground: var(--ember-foreground);
+  --color-halo: var(--halo);
+  --color-volt: var(--volt);
+  --color-surface: var(--surface);
+  --color-glass-border: var(--glass-border);
+  --shadow-glow: var(--glow-primary);
+  --shadow-glow-ember: var(--glow-ember);
+  --shadow-float: var(--shadow-float-value);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -72,27 +83,43 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ---------- Angel Sport · modo claro ("día de carrera") ---------- */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.97 0.012 250);
+  --foreground: oklch(0.2 0.05 268);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.2 0.05 268);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.2 0.05 268);
+  --primary: oklch(0.56 0.19 138);
+  --primary-foreground: oklch(0.99 0.01 130);
+  --secondary: oklch(0.93 0.02 255);
+  --secondary-foreground: oklch(0.25 0.05 268);
+  --muted: oklch(0.94 0.015 255);
+  --muted-foreground: oklch(0.45 0.04 262);
+  --accent: oklch(0.92 0.03 250);
+  --accent-foreground: oklch(0.22 0.05 268);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.02 258);
+  --input: oklch(0.88 0.02 258);
+  --ring: oklch(0.56 0.19 138);
+  --ember: oklch(0.6 0.22 35);
+  --ember-foreground: oklch(0.99 0.01 60);
+  --halo: oklch(0.45 0.12 240);
+  --volt: oklch(0.56 0.19 138);
+  --surface: oklch(0.99 0.005 250);
+  --glass-border: oklch(0.3 0.06 268 / 14%);
+  --gradient-brand: linear-gradient(100deg, oklch(0.56 0.19 138), oklch(0.6 0.22 35));
+  --gradient-ember: linear-gradient(120deg, oklch(0.66 0.22 45), oklch(0.58 0.25 12));
+  --gradient-stage:
+    radial-gradient(60% 50% at 20% 10%, oklch(0.9 0.12 135 / 55%), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, oklch(0.88 0.11 50 / 50%), transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, oklch(0.9 0.07 235 / 60%), transparent 70%);
+  --glow-primary: 0 10px 40px -8px oklch(0.56 0.19 138 / 45%);
+  --glow-ember: 0 10px 40px -8px oklch(0.6 0.22 35 / 45%);
+  --shadow-float-value: 0 24px 60px -24px oklch(0.25 0.08 268 / 35%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -108,27 +135,43 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+/* ---------- Angel Sport · modo oscuro (por defecto, "noche de estadio") ---------- */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.13 0.035 268);
+  --foreground: oklch(0.97 0.01 240);
+  --card: oklch(0.18 0.04 268);
+  --card-foreground: oklch(0.97 0.01 240);
+  --popover: oklch(0.17 0.04 268);
+  --popover-foreground: oklch(0.97 0.01 240);
+  --primary: oklch(0.91 0.22 128);
+  --primary-foreground: oklch(0.16 0.05 150);
+  --secondary: oklch(0.24 0.045 268);
+  --secondary-foreground: oklch(0.97 0.01 240);
+  --muted: oklch(0.22 0.04 268);
+  --muted-foreground: oklch(0.74 0.035 258);
+  --accent: oklch(0.27 0.05 268);
+  --accent-foreground: oklch(0.97 0.01 240);
+  --destructive: oklch(0.7 0.2 22);
+  --destructive-foreground: oklch(0.15 0.03 20);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.91 0.22 128);
+  --ember: oklch(0.74 0.2 42);
+  --ember-foreground: oklch(0.16 0.04 40);
+  --halo: oklch(0.93 0.05 220);
+  --volt: oklch(0.91 0.22 128);
+  --surface: oklch(0.16 0.04 268);
+  --glass-border: oklch(1 0 0 / 14%);
+  --gradient-brand: linear-gradient(100deg, oklch(0.91 0.22 128), oklch(0.86 0.15 190) 45%, oklch(0.74 0.2 42));
+  --gradient-ember: linear-gradient(120deg, oklch(0.78 0.19 55), oklch(0.66 0.25 10));
+  --gradient-stage:
+    radial-gradient(55% 45% at 18% 12%, oklch(0.55 0.2 150 / 38%), transparent 70%),
+    radial-gradient(45% 40% at 86% 18%, oklch(0.55 0.22 30 / 34%), transparent 70%),
+    radial-gradient(70% 55% at 50% 105%, oklch(0.45 0.18 265 / 55%), transparent 70%);
+  --glow-primary: 0 0 0 1px oklch(0.91 0.22 128 / 30%), 0 10px 50px -6px oklch(0.91 0.22 128 / 55%);
+  --glow-ember: 0 0 0 1px oklch(0.74 0.2 42 / 30%), 0 10px 50px -6px oklch(0.74 0.2 42 / 55%);
+  --shadow-float-value: 0 30px 80px -30px oklch(0 0 0 / 80%);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -149,8 +192,175 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+
+  /* Foco visible y consistente para navegación por teclado */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+}
+
+/* Cursor personalizado: solo cuando el componente CustomCursor lo activa */
+html.cursor-fx,
+html.cursor-fx * {
+  cursor: none !important;
+}
+
+/* ---------- Utilidades de marca ---------- */
+@utility glass {
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-ember-gradient {
+  background-image: var(--gradient-ember);
+}
+
+@utility bg-stage {
+  background-image: var(--gradient-stage);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes as-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translate3d(0, -18px, 0) rotate(calc(var(--tilt, 0deg) + 5deg)); }
+}
+@keyframes as-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, -5%, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes as-speed {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-24deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate3d(220vw, 0, 0) skewX(-24deg); opacity: 0; }
+}
+@keyframes as-halo {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes as-flap {
+  0%, 100% { transform: rotate(0deg) scaleX(1); }
+  50% { transform: rotate(-22deg) scaleX(0.82); }
+}
+@keyframes as-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes as-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-5px); opacity: 1; }
+}
+@keyframes as-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes as-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@utility animate-float {
+  animation: as-float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
+}
+@utility animate-drift {
+  animation: as-drift 18s ease-in-out infinite;
+}
+@utility animate-halo {
+  animation: as-halo 2.2s ease-out infinite;
+}
+@utility animate-flap {
+  animation: as-flap 0.45s ease-in-out infinite;
+}
+@utility animate-blink {
+  animation: as-blink 4.5s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@utility animate-shimmer {
+  background-size: 200% 100%;
+  animation: as-shimmer 3.5s linear infinite;
+}
+@utility animate-marquee {
+  animation: as-marquee 28s linear infinite;
+}
+
+.as-speed-line {
+  animation: as-speed var(--dur, 3s) linear var(--delay, 0s) infinite;
+}
+.as-dot {
+  animation: as-dot 1.1s ease-in-out infinite;
+}
+
+/* Transición animada claro/oscuro (View Transitions API): revelado circular */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: as-theme-reveal 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes as-theme-reveal {
+  from { clip-path: circle(0% at var(--reveal-x, 90%) var(--reveal-y, 5%)); }
+  to { clip-path: circle(150% at var(--reveal-x, 90%) var(--reveal-y, 5%)); }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .as-speed-line { display: none; }
 }

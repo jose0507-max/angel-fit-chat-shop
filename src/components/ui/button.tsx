@@ -16,12 +16,19 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        neon: "rounded-full bg-brand font-bold text-primary-foreground shadow-glow hover:brightness-110 active:scale-[0.97] transition-[filter,transform]",
+        ember:
+          "rounded-full bg-ember-gradient font-bold text-ember-foreground shadow-glow-ember hover:brightness-110 active:scale-[0.97] transition-[filter,transform]",
+        glass:
+          "rounded-full glass text-foreground hover:bg-accent/70 active:scale-[0.97] transition-[background-color,transform]",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        iconLg: "h-11 w-11",
+        xl: "h-16 px-8 text-base sm:h-[4.5rem] sm:px-10 sm:text-lg [&_svg]:size-6",
       },
     },
     defaultVariants: {
