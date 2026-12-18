@@ -52,14 +52,14 @@ interface FloatingItem {
 }
 
 const ITEMS: FloatingItem[] = [
-  { id: "shoe", art: "shoe", label: "Tenis", productId: "seraph-run-x", desktop: { x: 13, y: 34, size: 190 }, mobile: { x: 17, y: 21, size: 96 }, depth: 1, duration: 7, delay: 0, tilt: -14 },
-  { id: "shirt", art: "shirt", label: "Camiseta deportiva", productId: "aero-wing-tee", desktop: { x: 86, y: 31, size: 170 }, mobile: { x: 84, y: 20, size: 88 }, depth: 0.85, duration: 8.5, delay: -2, tilt: 10 },
+  { id: "shoe", art: "shoe", label: "Tenis", productId: "seraph-run-x", desktop: { x: 13, y: 34, size: 190 }, mobile: { x: 16, y: 19, size: 84 }, depth: 1, duration: 7, delay: 0, tilt: -14 },
+  { id: "shirt", art: "shirt", label: "Camiseta deportiva", productId: "aero-wing-tee", desktop: { x: 86, y: 31, size: 170 }, mobile: { x: 84, y: 19, size: 78 }, depth: 0.85, duration: 8.5, delay: -2, tilt: 10 },
   { id: "shorts", art: "shorts", label: "Short", productId: "sprint-flow-short", desktop: { x: 9, y: 70, size: 120 }, depth: 0.55, duration: 9, delay: -4, tilt: 8 },
-  { id: "cap", art: "cap", label: "Gorra", productId: "halo-cap", desktop: { x: 91, y: 66, size: 120 }, mobile: { x: 15, y: 86, size: 68 }, depth: 0.6, duration: 7.5, delay: -1, tilt: -8 },
+  { id: "cap", art: "cap", label: "Gorra", productId: "halo-cap", desktop: { x: 91, y: 66, size: 120 }, mobile: { x: 14, y: 94, size: 58 }, depth: 0.6, duration: 7.5, delay: -1, tilt: -8 },
   { id: "bottle", art: "bottle", label: "Botella de agua", productId: "hydra-glow", desktop: { x: 24, y: 86, size: 96 }, depth: 0.4, duration: 10, delay: -3, tilt: 12 },
-  { id: "dumbbell", art: "dumbbell", label: "Mancuerna", productId: "titan-grip", desktop: { x: 74, y: 87, size: 120 }, mobile: { x: 50, y: 91, size: 70 }, depth: 0.75, duration: 8, delay: -5, tilt: -18 },
+  { id: "dumbbell", art: "dumbbell", label: "Mancuerna", productId: "titan-grip", desktop: { x: 74, y: 87, size: 120 }, mobile: { x: 46, y: 95, size: 60 }, depth: 0.75, duration: 8, delay: -5, tilt: -18 },
   { id: "ball", art: "ball", label: "Balón", productId: "strike-pro", desktop: { x: 29, y: 19, size: 84 }, depth: 0.35, duration: 11, delay: -6, tilt: 20 },
-  { id: "medal", art: "medal", label: "Medalla", productId: "pack-campeon", desktop: { x: 70, y: 17, size: 88 }, mobile: { x: 50, y: 15, size: 58 }, depth: 0.45, duration: 9.5, delay: -2.5, tilt: -6 },
+  { id: "medal", art: "medal", label: "Medalla", productId: "pack-campeon", desktop: { x: 70, y: 17, size: 88 }, mobile: { x: 50, y: 18, size: 52 }, depth: 0.45, duration: 9.5, delay: -2.5, tilt: -6 },
   { id: "watch", art: "watch", label: "Banda fitness", productId: "pulse-band", desktop: { x: 4.5, y: 50, size: 78 }, depth: 0.3, duration: 12, delay: -7, tilt: 14 },
   { id: "bolt", art: "bolt", label: "Rayo de energía", productId: "volt-compress", desktop: { x: 96, y: 47, size: 70 }, depth: 0.3, duration: 6.5, delay: -1.5, tilt: 6 },
 ];

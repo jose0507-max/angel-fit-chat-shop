@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+
+## Angel Sport
+- UI lives in `src/components/angel/`; global state in `src/store/` (shop + chat contexts); pure rules in `src/lib/` (`cart.ts`, `products.ts`) with tests in `src/test/`. Why: keeps selling rules testable apart from animation code.
+- The chat UI only calls `sendMessage()` from `src/lib/chatService.ts`; model calls go through the server function in `src/lib/chat.functions.ts`. Why: API keys must never reach the browser.
+- Animation uses framer-motion plus CSS keyframes in `src/styles.css`; every looping effect must respect `prefers-reduced-motion`. Why: accessibility and 60 fps.

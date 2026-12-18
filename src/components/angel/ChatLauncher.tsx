@@ -13,7 +13,10 @@ import { Wing } from "./SportArt";
 /** Botón flotante del chat: pulso, halo luminoso, alas que aletean y acciones rápidas. */
 export function ChatLauncher() {
   const { open, openChat, unread } = useChat();
-  const [fanOpen, setFanOpen] = useState(false);
+  // El abanico se abre al pasar el cursor o al fijarlo con un clic / toque / teclado.
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const fanOpen = hovered || pinned;
 
   return (
     <AnimatePresence>
@@ -25,16 +28,17 @@ export function ChatLauncher() {
           exit={{ opacity: 0, scale: 0.4 }}
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
           onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") setFanOpen(true);
+            if (event.pointerType === "mouse") setHovered(true);
           }}
           onPointerLeave={(event) => {
-            if (event.pointerType === "mouse") setFanOpen(false);
+            if (event.pointerType === "mouse") setHovered(false);
           }}
         >
           <QuickActions
             open={fanOpen}
             onPick={(action) => {
-              setFanOpen(false);
+              setHovered(false);
+              setPinned(false);
               openChat(action.prompt);
             }}
           />
@@ -44,8 +48,8 @@ export function ChatLauncher() {
               type="button"
               aria-expanded={fanOpen}
               aria-controls="quick-actions"
-              aria-label={fanOpen ? "Ocultar acciones rápidas" : "Mostrar acciones rápidas"}
-              onClick={() => setFanOpen((value) => !value)}
+              aria-label={pinned ? "Ocultar acciones rápidas" : "Mostrar acciones rápidas"}
+              onClick={() => setPinned((value) => !value)}
               className={cn(
                 "glass grid h-11 w-11 place-items-center rounded-full text-primary shadow-float transition-transform hover:scale-110 active:scale-90",
                 fanOpen && "rotate-12 border-primary",

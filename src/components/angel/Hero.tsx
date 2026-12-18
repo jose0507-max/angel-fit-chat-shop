@@ -28,9 +28,9 @@ const SPEED_LINES = [
 
 function Word({ text, index, gradient }: { text: string; index: number; gradient?: boolean }) {
   return (
-    <span className="inline-block overflow-hidden pb-[0.12em] pr-[0.28em] align-bottom">
+    <span className="-mt-[0.22em] inline-block overflow-hidden pb-[0.12em] pr-[0.28em] pt-[0.3em] align-bottom">
       <motion.span
-        className={gradient ? "text-gradient inline-block pr-[0.08em]" : "inline-block"}
+        className={gradient ? "text-gradient -mt-[0.28em] inline-block pr-[0.08em] pt-[0.28em]" : "inline-block"}
         initial={{ y: "110%", rotate: 8, opacity: 0 }}
         animate={{ y: 0, rotate: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.15 + index * 0.09, ease: [0.2, 0.9, 0.2, 1] }}
@@ -56,7 +56,7 @@ export function Hero() {
       id="inicio"
       ref={ref}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden pb-24 pt-32"
+      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden pb-28 pt-56 md:pb-24 md:pt-32"
     >
       {/* Fondo: gradiente en movimiento, cuadrícula, líneas de velocidad y partículas */}
       <motion.div className="absolute inset-0 -z-10" style={{ y: backY }} aria-hidden="true">
@@ -88,7 +88,7 @@ export function Hero() {
       </ClientOnly>
 
       <motion.div
-        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center"
+        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl flex-col items-center px-5 text-center"
         style={{ y: contentY, opacity: contentOpacity }}
       >
         <motion.p
@@ -106,7 +106,7 @@ export function Hero() {
 
         <h1
           id="hero-title"
-          className="display text-[clamp(3.1rem,11.5vw,9rem)] text-foreground [text-shadow:0_8px_40px_oklch(0_0_0/0.35)]"
+          className="display text-[clamp(2.9rem,7vw,7rem)] text-foreground"
         >
           <span className="block">
             {LINE_ONE.map((word, index) => (

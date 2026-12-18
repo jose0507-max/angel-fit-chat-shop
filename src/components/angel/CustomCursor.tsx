@@ -66,6 +66,8 @@ export function CustomCursor() {
         const a = points[i - 1];
         const b = points[i];
         if (!a || !b) continue;
+        // Un salto brusco (p. ej. al volver a la ventana) no dibuja una línea recta.
+        if (Math.hypot(b.x - a.x, b.y - a.y) > 160) continue;
         ctx.globalAlpha = Math.max(0, b.life) * 0.7;
         ctx.lineWidth = 1 + b.life * 5;
         ctx.beginPath();

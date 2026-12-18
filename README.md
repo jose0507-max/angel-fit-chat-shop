@@ -27,3 +27,17 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+
+## Angel Sport · Conectar el coach a OpenRouter
+
+El chat usa hoy respuestas simuladas (`src/lib/chatService.ts`, modo `mock`). Para usar un modelo real:
+
+| Variable | Dónde | Obligatoria | Descripción |
+| --- | --- | --- | --- |
+| `OPENROUTER_API_KEY` | Secreto del servidor | Sí | Clave de OpenRouter. Nunca en el código ni con prefijo `VITE_`. |
+| `OPENROUTER_MODEL` | Secreto del servidor | No | Modelo a usar. Por defecto `openai/gpt-4o-mini`. |
+| `OPENROUTER_SITE_URL` | Secreto del servidor | No | URL del sitio, se envía como `HTTP-Referer`. |
+| `VITE_CHAT_MODE` | Variable de build | Sí (`live`) | `mock` (por defecto) o `live` para llamar al backend. |
+
+La llamada vive en `src/lib/chat.functions.ts` (función de servidor `askCoach`); la interfaz solo conoce `sendMessage(messages)`.
